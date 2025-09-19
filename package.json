@@ -1,0 +1,27 @@
+{
+    "name": "vehicle-webhook-server",
+    "version": "1.0.0",
+    "description": "Webhook server to receive vehicle data",
+    "main": "api.ts",
+    "scripts": {
+        "start": "ts-node api.ts",
+        "build": "tsc",
+        "dev": "nodemon --exec \"ts-node --transpile-only\" api.ts",
+        "test": "curl -X POST http://localhost:3000/webhook/vehicle-data -H 'Content-Type: application/json' -d '{\"vehicleNumber\": \"ABC123\", \"time\": \"2024-01-01T10:00:00Z\", \"weight\": 1500.5, \"product\": \"Steel\"}'"
+    },
+    "dependencies": {
+        "express": "^4.21.2"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.3",
+        "nodemon": "^3.1.10",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.3.3"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    },
+    "ts-node": {
+        "esm": false
+    }
+}

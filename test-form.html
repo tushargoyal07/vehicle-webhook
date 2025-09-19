@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Data Test Form</title>
+</head>
+<body>
+    <h2>Send Vehicle Data</h2>
+    <form id="vehicleForm">
+        <label>Vehicle Number:</label><br>
+        <input type="text" id="vehicleNumber" value="TEST123" required><br><br>
+        
+        <label>Time:</label><br>
+        <input type="datetime-local" id="time" required><br><br>
+        
+        <label>Weight:</label><br>
+        <input type="number" id="weight" value="1500" step="0.1" required><br><br>
+        
+        <label>Product:</label><br>
+        <input type="text" id="product" value="Steel" required><br><br>
+        
+        <button type="submit">Send Data</button>
+    </form>
+    
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                vehicleNumber: document.getElementById('vehicleNumber').value,
+                time: new Date(document.getElementById('time').value).toISOString(),
+                weight: parseFloat(document.getElementById('weight').value),
+                product: document.getElementById('product').value
+            };
+            
+            try {
+                const response = await fetch('https://c7b67d760c38.ngrok-free.app/webhook/vehicle-data', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = 'Error: ' + error.message;
+            }
+        });
+        
+        // Set current time as default
+        document.getElementById('time').value = new Date().toISOString().slice(0, 16);
+    </script>
+</body>
+</html>
